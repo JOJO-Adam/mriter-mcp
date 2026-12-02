@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.tgz
+# 预编译二进制不进 git（由 build.sh 现打，产物随 npm 发布）
+bin/*/mriter-mcp

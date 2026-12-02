@@ -1,0 +1,34 @@
+{
+  "name": "@jojonadam/mriter-mcp",
+  "version": "0.1.0",
+  "description": "Mriter（我的制作人）MCP server：本地编曲引擎，直出 MIDI 与 Guitar Pro 8。词与音频不出设备，零上传。",
+  "type": "module",
+  "bin": {
+    "mriter-mcp": "./bin/mriter-mcp.js"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "music",
+    "midi",
+    "guitar-pro",
+    "arrangement",
+    "songwriting",
+    "mriter"
+  ],
+  "author": "JOJO",
+  "license": "UNLICENSED",
+  "homepage": "https://mriter.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JOJO-Adam/mriter-mcp.git"
+  }
+}
