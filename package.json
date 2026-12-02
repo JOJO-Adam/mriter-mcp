@@ -1,7 +1,7 @@
 {
   "name": "@jojonadam/mriter-mcp",
-  "version": "0.1.0",
-  "description": "Mriter（我的制作人）MCP server：本地编曲引擎，直出 MIDI 与 Guitar Pro 8。词与音频不出设备，零上传。",
+  "version": "0.1.1",
+  "description": "Mriter MCP server: local arrangement engine that writes MIDI and Guitar Pro 8. Lyrics and audio never leave your machine. / Mriter（我的制作人）MCP server：本地编曲引擎，直出 MIDI 与 GP8，词与音频不出设备。",
   "type": "module",
   "bin": {
     "mriter-mcp": "./bin/mriter-mcp.js"

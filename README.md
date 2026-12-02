@@ -1,7 +1,95 @@
 # @jojonadam/mriter-mcp
 
+**Mriter** — a local arrangement engine exposed as an MCP server. Give it lyrics, a style and a few parameters; it composes a multi-track arrangement and writes `.mid` and `.gp8` (Guitar Pro 8) files.
+Lyrics and audio **never leave your machine**: no upload, no account, no network calls.
+
+> Ships a single-file binary with the engine and corpus baked in — **no local Python needed**. Prebuilt for `darwin-arm64` (Apple Silicon).
+> The engine and corpus live in a private repo; this repo is the packaging layer only.
+
+[中文说明 ↓](#中文)
+
+## Install
+
+```bash
+npm i -g @jojonadam/mriter-mcp     # or just use npx, no global install
+```
+
+## Wire it into an MCP host (Claude Desktop / WorkBuddy / others)
+
+```json
+{
+  "mcpServers": {
+    "mriter": {
+      "command": "npx",
+      "args": ["-y", "@jojonadam/mriter-mcp"]
+    }
+  }
+}
+```
+
+## Tools
+
+| Tool | What it does |
+|---|---|
+| `mriter_compose` | Full arrangement: lyrics / style / params → multi-track song, writes `.mid` + `.gp8`, returns section coordinates, lineup, reproducible seed, symbol fingerprints, and hand-off prompts for Suno / Qishui. Supports `scope` partial re-roll (regenerate one track of one section); same seed + same params = identical output |
+| `mriter_styles` | 33 arrangement styles across 6 families + the default. Its `id` is the only legal value for the `style` argument elsewhere |
+| `mriter_sources` | Sound-source panel for a style: acoustic/synth options per seat, defaults, switching cost (timbre only — never touches notes) |
+| `mriter_random` | Draw a reproducible parameter set for a style |
+| `mriter_suggest` | Suggest style and direction from a line of lyrics or a short text |
+| `mriter_diagnose` | Lyrics health check: rhyme, clichés, line-length spread, particle/adverb density (suggestions only, never rewrites) |
+
+## Tiers (gates are enforced inside the engine)
+
+| Tier | Tracks | Export |
+|---|---|---|
+| `free` | 4 | MIDI only |
+| `base` | 6 | MIDI + GP8 |
+| `pro` | unlimited (10-track layering for electro styles) | MIDI + GP8 |
+
+Over-tier selections are clamped rather than rejected, and reported in `lineup.tier_cap`.
+
+## Notes
+
+- `bars` only applies to **instrumental** (club-form) arrangements: **minimum 64 bars** (8 blocks × 8), snapped to multiples of 8.
+  When clamped, the response carries `bars_requested` + `bars_note` — it never silently shrinks. With lyrics, form comes from the lyrics and `bars` is ignored.
+- Output dir: `out_dir` argument, or env `MRITER_OUT`; default `./mriter-out`.
+- Engine unpack cache: `~/.cache/mriter-mcp/` (override with `MRITER_CACHE`).
+
+## Repo layout
+
+```
+bin/mriter-mcp.js       launcher — picks the prebuilt binary for this platform and execs it
+bin/<plat>/mriter-mcp   prebuilt binary (not in git; produced by build.sh)
+build.sh                build the binary from the engine repo (PyInstaller onefile, injects _bundle)
+package.json            npm metadata and bin mapping
+```
+
+Build it yourself:
+
+```bash
+./build.sh                 # defaults to the engine repo at ~/AI_Projects/Mriter
+MRITER_HOME=/path ./build.sh
+```
+
+Requires the engine repo's `packaging/mcp-server` plus a venv with PyInstaller:
+`python3 -m venv /tmp/mbuild && /tmp/mbuild/bin/pip install pyinstaller`.
+
+## Other install paths
+
+- Python: `pip install mriter-mcp` → `mriter-mcp`
+- uvx: `uvx --from mriter-mcp mriter-mcp`
+- Other platforms: this package only bundles `darwin-arm64`; use one of the two paths above
+
+## License
+
+UNLICENSED (proprietary engine). The binary is distributed via npm for normal npm-style use; no source license is granted.
+
+---
+
+# 中文
+
 **Mriter（我的制作人）的 MCP server** —— 本地编曲引擎，把「歌词 / 风格 / 参数」编成多轨曲，直出 `.mid` 与 `.gp8`（Guitar Pro 8）。
-词与音频**不出设备**，无上传、无账号、无联网调用。
+词与音频**不出设备**：无上传、无账号、无联网调用。
 
 > 自带单文件二进制（含引擎与语料），**不需要本机 Python**。当前预编译平台：`darwin-arm64`。
 > 引擎与语料在私有仓，本仓只放打包层。
