@@ -36,15 +36,16 @@ npm i -g @jojonadam/mriter-mcp     # or just use npx, no global install
 | `mriter_suggest` | Suggest style and direction from a line of lyrics or a short text |
 | `mriter_diagnose` | Lyrics health check: rhyme, clichés, line-length spread, particle/adverb density (suggestions only, never rewrites) |
 
-## Tiers (gates are enforced inside the engine)
+## Beta: everything is open
 
-| Tier | Tracks | Export |
-|---|---|---|
-| `free` | 4 | MIDI only |
-| `base` | 6 | MIDI + GP8 |
-| `pro` | unlimited (10-track layering for electro styles) | MIDI + GP8 |
+We are not charging yet — the bar is 1,000+ registered users, and until then it stays free.
+**Omit `tier` and you get the top tier**: no track cap, all export formats (MIDI + GP8).
 
-Over-tier selections are clamped rather than rejected, and reported in `lineup.tier_cap`.
+The tier mechanism still exists inside the engine (`free` = 4 tracks + MIDI only, `base` = 6 + GP8,
+`pro` = unlimited), kept for self-checks and for reproducing older behaviour; pass it explicitly if you
+need it. Over-tier selections are clamped rather than rejected and reported in `lineup.tier_cap`.
+The remaining ceilings are arrangement limits, not a price list: 6 tracks for most styles,
+up to 10 for electro styles (layered).
 
 ## Notes
 
