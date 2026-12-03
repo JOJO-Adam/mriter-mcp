@@ -29,7 +29,7 @@ npm i -g @jojonadam/mriter-mcp     # or just use npx, no global install
 
 | Tool | What it does |
 |---|---|
-| `mriter_compose` | Full arrangement: lyrics / style / params → multi-track song, writes `.mid` + `.gp8`, returns section coordinates, lineup, reproducible seed, symbol fingerprints, and hand-off prompts for Suno-style vocal platforms. Supports `scope` partial re-roll (regenerate one track of one section); same seed + same params = identical output |
+| `mriter_compose` | Full arrangement: lyrics / style / params → multi-track song, writes `.mid` + `.gp8`, returns section coordinates, lineup, reproducible seed, symbol fingerprints, and hand-off prompts for Suno-style vocal platforms. Supports `scope` partial re-roll for **band arrangements** (electronic styles: only `vocal`; drums/bass/rhythm/lead are synth-layered and rejected with `error.code=scope_unsupported_for_style`); same seed + same params = identical output |
 | `mriter_styles` | 33 arrangement styles across 6 families + the default. Its `id` is the only legal value for the `style` argument elsewhere |
 | `mriter_sources` | Sound-source panel for a style: acoustic/synth options per seat, defaults, switching cost (timbre only — never touches notes) |
 | `mriter_random` | Draw a reproducible parameter set for a style |
