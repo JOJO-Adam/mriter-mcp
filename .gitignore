@@ -3,3 +3,6 @@ dist/
 *.tgz
 # 预编译二进制不进 git（由 build.sh 现打，产物随 npm 发布）
 bin/*/mriter-mcp
+
+# win32 exe 由 CI 产物提供，不入 git（0.1.8 起）
+bin/*/mriter-mcp.exe
