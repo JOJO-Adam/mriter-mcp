@@ -3,7 +3,7 @@
 **Mriter** — a local arrangement engine exposed as an MCP server. Give it lyrics, a style and a few parameters; it composes a multi-track arrangement and writes `.mid` and `.gp8` (Guitar Pro 8) files.
 Lyrics and audio **never leave your machine**: no upload. A one-time sign-in (`mriter-mcp login`, device code, valid 90 days) is required; after that, composing runs fully offline.
 
-> Ships a single-file binary with the engine and corpus baked in — **no local Python needed**. Prebuilt for `darwin-arm64` (Apple Silicon).
+> Ships a single-file binary with the engine and corpus baked in — **no local Python needed**. Prebuilt for `darwin-arm64` (Apple Silicon) and `win32-x64` (64-bit Windows).
 > The engine and corpus live in a private repo; this repo is the packaging layer only.
 
 ## Install
@@ -73,11 +73,11 @@ MRITER_HOME=/path ./build.sh
 Requires the engine repo's `packaging/mcp-server` plus a venv with PyInstaller:
 `python3 -m venv /tmp/mbuild && /tmp/mbuild/bin/pip install pyinstaller`.
 
-## Other install paths
+## Platform support
 
-- Python: `pip install mriter-mcp` → `mriter-mcp`
-- uvx: `uvx --from mriter-mcp mriter-mcp`
-- Other platforms: this package only bundles `darwin-arm64`; use one of the two paths above
+This package bundles prebuilt binaries for `darwin-arm64` (Apple Silicon) and `win32-x64` (64-bit Windows). The launcher picks the right one automatically — no Python, no install steps.
+
+There is no PyPI package named `mriter-mcp`; `pip install mriter-mcp` / `uvx --from mriter-mcp` do not work. For other platforms, build from source: https://github.com/JOJO-Adam/mriter-mcp
 
 ## 中文用户 / Chinese users
 
