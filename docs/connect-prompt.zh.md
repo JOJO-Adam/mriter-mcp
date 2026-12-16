@@ -36,7 +36,7 @@
 **4. 边界**
 
 - 词与音频**不出本机**。首次用 `mriter-mcp login` 登录一次（设备码，90 天有效），之后编曲全程本地、不联网。
-- 只装了 `darwin-arm64`（Apple Silicon）的预编译二进制；如果是其它平台，改走 `pip install mriter-mcp` 或 `uvx --from mriter-mcp mriter-mcp`。
+- 自带 `darwin-arm64`（Apple Silicon）和 `win32-x64`（64 位 Windows）两个预编译二进制，启动器自动选，无需 Python、无需安装步骤。其它平台可从源码自建；PyPI 没有 `mriter-mcp` 包，`pip`/`uvx` 命令无效。
 - `bars` 只在无歌词时生效，最小 64 小节、按 8 的倍数吸附。
 
 ---
