@@ -64,6 +64,26 @@ jobs:
           ls -l bin/win32-x64/mriter-mcp.exe
           file bin/win32-x64/mriter-mcp.exe || true
 
+      # 真机跑一次引擎（不再只验 PE 结构）：mriter_styles 不走 license，输出 33 个风格才算过。
+      # 同时验证内嵌 engine.zip 完整（缺模块会 engine_error / 崩溃）。
+      - name: Smoke test exe (mriter_styles → 33 styles)
+        working-directory: .
+        shell: bash
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          ./bin/win32-x64/mriter-mcp.exe call mriter_styles '{}' --compact > styles.json
+          python - <<'PY'
+          import json, sys
+          d = json.load(open("styles.json", encoding="utf-8-sig"))
+          styles = d.get("styles") or []
+          ids = {s[0] for s in styles if isinstance(s, list) and s}
+          print("styles:", len(styles), "sample:", sorted(ids)[:5])
+          if len(styles) != 33 or "pop_rock" not in ids:
+              sys.exit("win32 mriter_styles smoke FAILED: %d styles" % len(styles))
+          print("win32 mriter_styles smoke OK: 33 styles")
+          PY
+
       - name: Upload win32 binary
         uses: actions/upload-artifact@v4
         with:
