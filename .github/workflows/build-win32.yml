@@ -10,6 +10,14 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
+      # Windows runner 默认 core.autocrlf=true：只影响 checkout 后的行尾（CRLF），
+      # 会让 CI 打出的 engine.zip 与源码（LF）逐字节不一致；先关掉，两个 checkout 都按 LF 落盘。
+      - name: Force LF checkout
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+
       - name: Checkout packaging repo
         uses: actions/checkout@v4
 
