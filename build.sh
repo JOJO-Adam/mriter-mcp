@@ -21,8 +21,8 @@ VENV_BIN="$VENV/bin/pyinstaller"; [ "$IS_WIN" = 1 ] && VENV_BIN="$VENV/Scripts/p
 
 [ -d "$REPO/packaging/mcp-server/mriter_mcp/_bundle" ] || {
   echo "引擎仓缺 packaging/mcp-server/mriter_mcp/_bundle —— 先在该仓跑 packaging/mcp-server/build.sh"; exit 1; }
-[ -x "$VENV/bin/pyinstaller" ] || {
-  echo "缺构建环境 $VENV：python3 -m venv $VENV && $VENV/bin/pip install pyinstaller"; exit 1; }
+[ -x "$VENV_BIN" ] || {
+  echo "缺构建环境 $VENV（期望 $VENV_BIN）：python3 -m venv $VENV && pip install pyinstaller"; exit 1; }
 
 PYINSTALLER_CONFIG_DIR="${PYINSTALLER_CONFIG_DIR:-/tmp/pyi-config}" \
 "$VENV_BIN" --onefile --name mriter-mcp --clean --noconfirm \
