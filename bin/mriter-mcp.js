@@ -3,7 +3,8 @@
  * @jojonadam/mriter-mcp — MCP server 启动器。
  *
  * 包内自带 <platform>-<arch>/mriter-mcp 单文件二进制（PyInstaller，含 _bundle 引擎），
- * 不需要本机 Python。找不到本平台二进制时给出去路（pip/uvx 版），不要假装能跑。
+ * 不需要本机 Python。Windows 下二进制带 .exe 后缀。找不到就如实报错，不给假备用路径
+ * （PyPI 没有 mriter-mcp 包，pip/uvx 命令只会撞错）。
  */
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -12,15 +13,16 @@ import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PLAT = `${process.platform}-${process.arch}`;
-const EXE = join(HERE, PLAT, "mriter-mcp");
+// win32 的 PyInstaller 产物是 mriter-mcp.exe；POSIX 是无后缀的 mriter-mcp。
+const EXE_CANDIDATES = process.platform === "win32"
+  ? [join(HERE, PLAT, "mriter-mcp.exe")]
+  : [join(HERE, PLAT, "mriter-mcp")];
+const EXE = EXE_CANDIDATES.find((p) => existsSync(p));
 
-if (!existsSync(EXE)) {
+if (!EXE) {
   console.error(
     `[mriter-mcp] 本平台（${PLAT}）暂无预编译二进制。\n` +
-    `可选：\n` +
-    `  · Python 版：pip install mriter-mcp && mriter-mcp\n` +
-    `  · uvx 版：  uvx --from mriter-mcp mriter-mcp\n` +
-    `  · 自建：   见 https://github.com/JOJO-Adam/mriter-mcp`
+    `本包只带 prebuilt 二进制；请从源码自建：见 https://github.com/JOJO-Adam/mriter-mcp`
   );
   process.exit(1);
 }

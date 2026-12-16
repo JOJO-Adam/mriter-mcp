@@ -1,0 +1,66 @@
+name: build-win32
+
+# 产出 @jojonadam/mriter-mcp 的 win32-x64 预编译二进制。
+# PyInstaller 不能跨平台编译：必须在 Windows runner 上跑。
+# 触发方式：workflow_dispatch（手动，由 JOJO/CB 决定发版时点）。
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout packaging repo
+        uses: actions/checkout@v4
+
+      - name: Checkout private engine repo
+        uses: actions/checkout@v4
+        with:
+          repository: JOJO-Adam/Mriter
+          token: ${{ secrets.MRITER_PAT }}
+          path: engine
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pip pyinstaller
+
+      # engine.zip 被 .gitignore 排除，不由 git 携带 —— 从同仓 engine/ 源码重建。
+      - name: Rebuild engine.zip
+        working-directory: engine
+        shell: bash
+        run: ./web/build-engine.sh
+
+      - name: Assemble _bundle
+        working-directory: engine
+        shell: bash
+        run: ./packaging/mcp-server/build.sh
+
+      - name: Build win32-x64 binary
+        working-directory: .
+        shell: bash
+        env:
+          MRITER_HOME: ${{ github.workspace }}/engine
+          MBUILD_VENV: ${{ github.workspace }}/.build-venv
+          MBUILD_PLAT: win32-x64
+        run: |
+          python -m venv "$MBUILD_VENV"
+          "$MBUILD_VENV/Scripts/python.exe" -m pip install --upgrade pip pyinstaller
+          ./build.sh
+
+      - name: Verify exe
+        shell: bash
+        run: |
+          test -f bin/win32-x64/mriter-mcp.exe
+          ls -l bin/win32-x64/mriter-mcp.exe
+          file bin/win32-x64/mriter-mcp.exe || true
+
+      - name: Upload win32 binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: mriter-mcp-win32-x64
+          path: bin/win32-x64/mriter-mcp.exe
+          if-no-files-found: error

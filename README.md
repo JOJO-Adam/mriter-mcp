@@ -1,7 +1,7 @@
 # @jojonadam/mriter-mcp
 
 **Mriter** — a local arrangement engine exposed as an MCP server. Give it lyrics, a style and a few parameters; it composes a multi-track arrangement and writes `.mid` and `.gp8` (Guitar Pro 8) files.
-Lyrics and audio **never leave your machine**: no upload, no account, no network calls.
+Lyrics and audio **never leave your machine**: no upload. A one-time sign-in (`mriter-mcp login`, device code, valid 90 days) is required; after that, composing runs fully offline.
 
 > Ships a single-file binary with the engine and corpus baked in — **no local Python needed**. Prebuilt for `darwin-arm64` (Apple Silicon).
 > The engine and corpus live in a private repo; this repo is the packaging layer only.
